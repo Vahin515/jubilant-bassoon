@@ -1,0 +1,24 @@
+{
+  "name": "FrameForge Studio",
+  "short_name": "FrameForge",
+  "description": "A lightweight painting and timeline editing studio that works like an iMovie and Procreate alternative.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1021",
+  "theme_color": "#0f1021",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "./app-icon.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+.vscode/
+edge-headless/
+dist/
+docs/FrameForge.exe
+*.log
+*.tmp

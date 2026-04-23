@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FrameForge Studio</title>
+  <meta name="theme-color" content="#0f1021">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FrameForge">
+  <link rel="icon" href="app-icon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="app-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background-orb orb-a"></div>
+  <div class="background-orb orb-b"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="window-chrome" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <p class="eyebrow">Creative Suite</p>
+        <h1>FrameForge Studio</h1>
+      </div>
+      <div class="topbar-actions">
+        <span id="workspaceModeBadge" class="mode-pill subtle-pill">Studio Workflow</span>
+        <button id="saveProjectBtn" class="ghost-button">Save Project</button>
+        <button id="loadProjectBtn" class="ghost-button">Load Project</button>
+        <button id="exportImageBtn" class="accent-button">Export PNG</button>
+      </div>
+    </header>
+
+    <section class="hero-panel">
+      <div>
+        <p class="eyebrow">iMovie + Procreate alternative</p>
+        <h2>Sketch, animate, arrange, and preview in one browser tab.</h2>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span>Canvas</span>
+          <strong id="activeLayerName">Layer 1</strong>
+        </div>
+        <div>
+          <span>Timeline</span>
+          <strong id="totalDurationLabel">24.0s</strong>
+        </div>
+        <div>
+          <span>Status</span>
+          <strong id="statusLabel">Ready</strong>
+        </div>
+      </div>
+    </section>
+
+    <nav class="workspace-tabs">
+      <button class="tab-button active" data-tab="studio">Studio</button>
+      <button class="tab-button" data-tab="paint">Paint</button>
+      <button class="tab-button" data-tab="video">Video</button>
+      <button class="tab-button" data-tab="project">Project</button>
+    </nav>
+
+    <section class="workspace-grid">
+      <aside class="sidebar left-sidebar">
+        <div class="panel tab-panel active" data-panel="paint">
+          <div class="panel-header">
+            <div>
+              <h3>Brush Lab</h3>
+              <p>Paint directly into the edit and turn sketches into timeline shots.</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <strong>Paint to Edit</strong>
+            <p>Capture the current canvas as a new timeline shot, or bind it to the selected clip as artwork.</p>
+          </div>
+
+          <label class="control">
+            <span>Tool</span>
+            <div class="segmented">
+              <button class="segmented-button active" data-tool="brush">Brush</button>
+              <button class="segmented-button" data-tool="eraser">Eraser</button>
+            </div>
+          </label>
+
+          <label class="control">
+            <span>Color</span>
+            <input id="brushColor" type="color" value="#ff5c45">
+          </label>
+
+          <label class="control">
+            <span>Size</span>
+            <input id="brushSize" type="range" min="1" max="64" value="12">
+            <strong id="brushSizeLabel">12 px</strong>
+          </label>
+
+          <label class="control">
+            <span>Opacity</span>
+            <input id="brushOpacity" type="range" min="0.1" max="1" step="0.05" value="0.85">
+            <strong id="brushOpacityLabel">85%</strong>
+          </label>
+
+          <div class="button-row">
+            <button id="undoBtn" class="ghost-button">Undo</button>
+            <button id="clearLayerBtn" class="ghost-button">Clear Layer</button>
+          </div>
+
+          <div class="button-row wrap-buttons">
+            <button id="captureCanvasClipBtn" class="accent-button">Canvas to Timeline</button>
+            <button id="applyCanvasToClipBtn" class="ghost-button">Apply to Selected Clip</button>
+          </div>
+        </div>
+
+        <div class="panel tab-panel" data-panel="video">
+          <div class="panel-header">
+            <div>
+              <h3>Browser &amp; Inspector</h3>
+              <p>Push the video side closer to Final Cut with presets, roles, blade cuts, and magnetic edits.</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <strong>Quick Browser</strong>
+            <p>Tap a preset to drop it at the playhead, then tune the cut in the inspector below.</p>
+          </div>
+
+          <div id="mediaLibrary" class="media-library"></div>
+
+          <label class="control">
+            <span>Clip Title</span>
+            <input id="clipTitle" type="text" placeholder="Opening Scene">
+          </label>
+
+          <div class="two-column">
+            <label class="control">
+              <span>Clip Type</span>
+              <select id="clipType">
+                <option value="story">Primary Story</option>
+                <option value="broll">B-Roll</option>
+                <option value="title">Title</option>
+                <option value="audio">Audio</option>
+              </select>
+            </label>
+
+            <label class="control">
+              <span>Track</span>
+              <select id="clipTrack"></select>
+            </label>
+          </div>
+
+          <label class="control">
+            <span>Color</span>
+            <input id="clipColor" type="color" value="#ff8a3d">
+          </label>
+
+          <div class="two-column">
+            <label class="control">
+              <span>Start</span>
+              <input id="clipStart" type="number" min="0" step="0.5" value="0">
+            </label>
+
+            <label class="control">
+              <span>Length</span>
+              <input id="clipDuration" type="number" min="0.5" step="0.5" value="4">
+            </label>
+          </div>
+
+          <div class="two-column">
+            <label class="control">
+              <span>Transition</span>
+              <select id="clipTransition">
+                <option value="cut">Hard Cut</option>
+                <option value="dissolve">Cross Dissolve</option>
+                <option value="wipe">Color Wipe</option>
+                <option value="dip">Dip to Color</option>
+              </select>
+            </label>
+
+            <label class="control">
+              <span>Speed</span>
+              <input id="clipSpeed" type="number" min="25" max="300" step="5" value="100">
+            </label>
+          </div>
+
+          <label class="control">
+            <span>Keywords</span>
+            <input id="clipKeywords" type="text" placeholder="intro, hero, montage">
+          </label>
+
+          <label class="control">
+            <span>Overlay Text</span>
+            <textarea id="clipOverlay" rows="4" placeholder="Type a title card or caption..."></textarea>
+          </label>
+
+          <div class="toggle-row">
+            <label class="toggle-chip">
+              <input id="magneticMode" type="checkbox" checked>
+              Magnetic
+            </label>
+            <label class="toggle-chip">
+              <input id="snappingMode" type="checkbox" checked>
+              Snap
+            </label>
+          </div>
+
+          <div class="button-row wrap-buttons">
+            <button id="addClipBtn" class="accent-button">Insert Clip</button>
+            <button id="bladeClipBtn" class="ghost-button">Blade</button>
+            <button id="duplicateClipBtn" class="ghost-button">Duplicate</button>
+            <button id="deleteClipBtn" class="ghost-button">Delete</button>
+          </div>
+        </div>
+
+        <div class="panel tab-panel" data-panel="project">
+          <div class="panel-header">
+            <h3>Project Notes</h3>
+          </div>
+          <label class="control">
+            <span>Project Name</span>
+            <input id="projectName" type="text" value="My FrameForge Project">
+          </label>
+          <label class="control">
+            <span>Creative Brief</span>
+            <textarea id="projectNotes" rows="10" placeholder="Capture the mood, pacing, and visual plan..."></textarea>
+          </label>
+          <div class="info-card">
+            <strong>Quick workflow</strong>
+            <p>Paint key art on layers, then use the timeline to block scenes and captions. Save any time to keep your session in local storage.</p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="stage">
+        <div class="panel stage-panel tab-panel active" data-panel="paint">
+          <div class="panel-header">
+            <h3>Illustration Desk</h3>
+            <p>Pressure-free sketching with layers, undo, and instant export.</p>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="paintCanvas" width="1280" height="720" aria-label="Drawing canvas"></canvas>
+          </div>
+        </div>
+
+        <div class="panel stage-panel tab-panel" data-panel="video">
+          <div class="panel-header">
+            <h3>Sequence Monitor</h3>
+            <p>Arrange clips, scrub the playhead, and preview titles.</p>
+          </div>
+          <div class="preview-frame" id="videoPreview">
+            <div class="preview-safe-area">
+              <span class="preview-tag" id="previewTag">No clip selected</span>
+              <h2 id="previewTitle">Build your first scene</h2>
+              <p id="previewMeta" class="preview-meta">Primary storyline | Hard cut | 100%</p>
+              <p id="previewText">Add clips on the left, then scrub through the timeline below.</p>
+            </div>
+          </div>
+
+          <div class="transport">
+            <div class="button-row wrap-buttons">
+              <button id="jumpBackBtn" class="ghost-button small-button">-1s</button>
+              <button id="playPauseBtn" class="accent-button">Play</button>
+              <button id="jumpForwardBtn" class="ghost-button small-button">+1s</button>
+              <button id="bladeClipBtnStage" class="ghost-button small-button">Blade @ Playhead</button>
+            </div>
+            <label class="scrubber">
+              <span id="currentTimeLabel">0.0s</span>
+              <input id="timelineScrubber" type="range" min="0" max="24" step="0.1" value="0">
+              <span id="maxTimeLabel">24.0s</span>
+            </label>
+          </div>
+
+          <div class="timeline-toolbar">
+            <div class="timeline-modes">
+              <span id="timelineModeLabel" class="mode-pill">Magnetic On</span>
+              <span id="snappingLabel" class="mode-pill">Snap 0.25s</span>
+            </div>
+            <label class="zoom-control">
+              <span>Zoom</span>
+              <input id="timelineZoom" type="range" min="28" max="92" step="2" value="44">
+            </label>
+          </div>
+
+          <div class="timeline" id="timelineTrack" aria-label="Timeline clips"></div>
+        </div>
+      </section>
+
+      <aside class="sidebar right-sidebar">
+        <div class="panel tab-panel active" data-panel="paint">
+          <div class="panel-header">
+            <h3>Layers</h3>
+            <button id="addLayerBtn" class="ghost-button small-button">New Layer</button>
+          </div>
+          <div id="layersList" class="layer-list"></div>
+        </div>
+
+        <div class="panel tab-panel" data-panel="video">
+          <div class="panel-header">
+            <div>
+              <h3>Clip Stack</h3>
+              <p>Review the lane order, transition choices, and speed ramps at a glance.</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <strong id="videoSummaryTitle">0 clips loaded</strong>
+            <p id="videoSummaryText">Build a primary storyline, then layer titles, B-roll, and audio on separate lanes.</p>
+          </div>
+          <div id="clipList" class="clip-list"></div>
+        </div>
+
+        <div class="panel tab-panel" data-panel="project">
+          <div class="panel-header">
+            <h3>Exports</h3>
+          </div>
+          <div class="info-card">
+            <strong>Image Export</strong>
+            <p>Exports the composited canvas as a PNG file from the Paint workspace.</p>
+          </div>
+          <div class="info-card">
+            <strong>Project Save</strong>
+            <p>Stores layers, strokes, clips, and notes directly in your browser so you can reopen the project later.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <input id="fileLoader" type="file" accept="application/json" hidden>
+
+  <script src="app.js"></script>
+</body>
+</html>
